@@ -63,6 +63,85 @@ flowchart TD
 - **React Hook Form + Zod** validan los formularios antes de enviarlos (por ejemplo, que el correo tenga formato válido).
 - Las tres áreas comparten componentes, estilos y tipos.
 
+### Hexagonal + Vertical Slices
+
+El frontend también sigue **Vertical Slices + Arquitectura Hexagonal**, igual que el backend:
+
+- **Vertical Slices:** el código se agrupa por **funcionalidad** (`catalog`, `cart`, `checkout`, `orders`, `auth`, `admin/...`). Cada feature contiene lo suyo: dominio, aplicación, infraestructura y UI.
+- **Hexagonal:** el **dominio** (tipos, reglas y esquemas Zod) no depende de React. La **aplicación** (hooks y casos de uso con TanStack Query) orquesta. La **infraestructura** conecta con la API del backend y con el navegador.
+
+```mermaid
+flowchart TB
+    subgraph Features["features/ (vertical slices)"]
+        subgraph CAT["catalog"]
+            CATD["domain"] --> CATA["application"] --> CATI["ui + infra"]
+        end
+        subgraph CART["cart"]
+            CARTD["domain"] --> CARTA["application"] --> CARTI["ui + infra"]
+        end
+        subgraph CHECK["checkout"]
+            CHECKD["domain"] --> CHECKA["application"] --> CHECKI["ui + infra"]
+        end
+    end
+    SHARED["shared<br/>ui · lib · api · config"]
+    API[("API REST (NestJS)")]
+    Features -.-> SHARED
+    CATI -->|"HTTP / JSON"| API
+    CARTI --> API
+    CHECKI --> API
+```
+
+| Capa | Qué contiene | Puede depender de |
+| --- | --- | --- |
+| **Dominio** | Tipos, reglas de negocio, esquemas Zod y utilidades puras. | Nada de React ni `fetch`. |
+| **Aplicación** | Hooks y casos de uso con TanStack Query. | Dominio. |
+| **Infraestructura** | Cliente API, mappers y almacenamiento del navegador. | Aplicación y dominio. |
+| **UI** | Páginas y componentes de la feature. | Aplicación y `shared/ui`. |
+
+### Estructura de carpetas
+
+```text
+src/
+├─ app/                      # rutas de Next.js (App Router): solo composición
+│  ├─ (public)/
+│  ├─ (client)/
+│  └─ admin/
+├─ features/                 # un vertical slice por funcionalidad
+│  ├─ catalog/
+│  │  ├─ domain/             # tipos, reglas y esquemas Zod
+│  │  ├─ application/        # hooks y casos de uso (TanStack Query)
+│  │  ├─ infrastructure/     # cliente API y mappers
+│  │  └─ ui/                 # componentes de la feature
+│  ├─ cart/
+│  ├─ checkout/
+│  ├─ orders/
+│  ├─ auth/
+│  └─ admin/
+└─ shared/                   # kernel compartido entre features
+   ├─ ui/                    # design system (botones, inputs)
+   ├─ lib/                   # utilidades puras
+   ├─ api/                   # cliente HTTP base
+   └─ config/                # variables de entorno
+```
+
+> Las páginas en `app/` **componen** features; no contienen lógica de negocio. Esa lógica vive en el dominio y la aplicación de cada slice.
+
+### Buenas prácticas del frontend
+
+| Práctica | Cómo se aplica |
+| --- | --- |
+| **Server Components por defecto** | Usar `"use client"` solo donde haya interactividad o hooks. |
+| **Datos con TanStack Query** | Queries para leer y mutations para escribir; invalidar caché tras cada mutación. |
+| **Validación única con Zod** | Los esquemas viven en el dominio y se reutilizan en formularios y tipos (`z.infer`). |
+| **Sin `fetch` disperso** | Todo acceso a la API pasa por `shared/api` o la infraestructura de la feature. |
+| **Mappers (anti-corrupción)** | Convertir los DTOs del backend a modelos del dominio. |
+| **Componentes delgados** | La UI presenta; la lógica va en aplicación y dominio. |
+| **Design system compartido** | `shared/ui` centraliza componentes y estilos reutilizables. |
+| **Rendimiento** | `next/image`, carga diferida y caché de TanStack Query. |
+| **Accesibilidad** | WCAG 2.1 AA en componentes y formularios. |
+| **Manejo de errores** | Error boundaries y reporte a Sentry. |
+| **Configuración centralizada** | Variables `NEXT_PUBLIC_*` leídas desde `shared/config`. |
+
 ## Rutas y áreas del sitio
 
 ### Área pública (Visitante)
