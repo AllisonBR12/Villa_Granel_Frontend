@@ -1,0 +1,2 @@
+export PATH="/usr/bin:/bin:$PATH"
+node ./node_modules/lint-staged/bin/lint-staged.js

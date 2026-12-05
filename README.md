@@ -21,15 +21,15 @@ Sitio web e-commerce de **Villa Granel**. Es la cara visible del negocio: el cat
 
 ## Stack tecnológico
 
-| Área | Tecnología | Para qué se usa |
-| --- | --- | --- |
-| Framework | **Next.js** | Estructura del sitio, rutas y renderizado rápido. |
-| UI | **React 19** | Construcción de las pantallas a partir de componentes. |
-| Lenguaje | **TypeScript** | Código tipado, menos errores en producción. |
-| Estilos | **Tailwind CSS** | Diseño consistente y responsive con clases utilitarias. |
-| Formularios | **React Hook Form + Zod** | Manejo de formularios y validación de datos. |
-| Datos del servidor | **TanStack Query** | Pedir datos a la API, cachearlos y mantenerlos actualizados. |
-| Monitoreo | **Sentry** | Detección de errores en el navegador. |
+| Área               | Tecnología                | Para qué se usa                                              |
+| ------------------ | ------------------------- | ------------------------------------------------------------ |
+| Framework          | **Next.js**               | Estructura del sitio, rutas y renderizado rápido.            |
+| UI                 | **React 19**              | Construcción de las pantallas a partir de componentes.       |
+| Lenguaje           | **TypeScript**            | Código tipado, menos errores en producción.                  |
+| Estilos            | **Tailwind CSS**          | Diseño consistente y responsive con clases utilitarias.      |
+| Formularios        | **React Hook Form + Zod** | Manejo de formularios y validación de datos.                 |
+| Datos del servidor | **TanStack Query**        | Pedir datos a la API, cachearlos y mantenerlos actualizados. |
+| Monitoreo          | **Sentry**                | Detección de errores en el navegador.                        |
 
 > **Next.js vs React:** React construye las pantallas; Next.js es el marco que organiza las rutas, el renderizado y la optimización del sitio encima de React.
 
@@ -91,12 +91,12 @@ flowchart TB
     CHECKI --> API
 ```
 
-| Capa | Qué contiene | Puede depender de |
-| --- | --- | --- |
-| **Dominio** | Tipos, reglas de negocio, esquemas Zod y utilidades puras. | Nada de React ni `fetch`. |
-| **Aplicación** | Hooks y casos de uso con TanStack Query. | Dominio. |
-| **Infraestructura** | Cliente API, mappers y almacenamiento del navegador. | Aplicación y dominio. |
-| **UI** | Páginas y componentes de la feature. | Aplicación y `shared/ui`. |
+| Capa                | Qué contiene                                               | Puede depender de         |
+| ------------------- | ---------------------------------------------------------- | ------------------------- |
+| **Dominio**         | Tipos, reglas de negocio, esquemas Zod y utilidades puras. | Nada de React ni `fetch`. |
+| **Aplicación**      | Hooks y casos de uso con TanStack Query.                   | Dominio.                  |
+| **Infraestructura** | Cliente API, mappers y almacenamiento del navegador.       | Aplicación y dominio.     |
+| **UI**              | Páginas y componentes de la feature.                       | Aplicación y `shared/ui`. |
 
 ### Estructura de carpetas
 
@@ -128,56 +128,56 @@ src/
 
 ### Buenas prácticas del frontend
 
-| Práctica | Cómo se aplica |
-| --- | --- |
-| **Server Components por defecto** | Usar `"use client"` solo donde haya interactividad o hooks. |
-| **Datos con TanStack Query** | Queries para leer y mutations para escribir; invalidar caché tras cada mutación. |
-| **Validación única con Zod** | Los esquemas viven en el dominio y se reutilizan en formularios y tipos (`z.infer`). |
-| **Sin `fetch` disperso** | Todo acceso a la API pasa por `shared/api` o la infraestructura de la feature. |
-| **Mappers (anti-corrupción)** | Convertir los DTOs del backend a modelos del dominio. |
-| **Componentes delgados** | La UI presenta; la lógica va en aplicación y dominio. |
-| **Design system compartido** | `shared/ui` centraliza componentes y estilos reutilizables. |
-| **Rendimiento** | `next/image`, carga diferida y caché de TanStack Query. |
-| **Accesibilidad** | WCAG 2.1 AA en componentes y formularios. |
-| **Manejo de errores** | Error boundaries y reporte a Sentry. |
-| **Configuración centralizada** | Variables `NEXT_PUBLIC_*` leídas desde `shared/config`. |
+| Práctica                          | Cómo se aplica                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| **Server Components por defecto** | Usar `"use client"` solo donde haya interactividad o hooks.                          |
+| **Datos con TanStack Query**      | Queries para leer y mutations para escribir; invalidar caché tras cada mutación.     |
+| **Validación única con Zod**      | Los esquemas viven en el dominio y se reutilizan en formularios y tipos (`z.infer`). |
+| **Sin `fetch` disperso**          | Todo acceso a la API pasa por `shared/api` o la infraestructura de la feature.       |
+| **Mappers (anti-corrupción)**     | Convertir los DTOs del backend a modelos del dominio.                                |
+| **Componentes delgados**          | La UI presenta; la lógica va en aplicación y dominio.                                |
+| **Design system compartido**      | `shared/ui` centraliza componentes y estilos reutilizables.                          |
+| **Rendimiento**                   | `next/image`, carga diferida y caché de TanStack Query.                              |
+| **Accesibilidad**                 | WCAG 2.1 AA en componentes y formularios.                                            |
+| **Manejo de errores**             | Error boundaries y reporte a Sentry.                                                 |
+| **Configuración centralizada**    | Variables `NEXT_PUBLIC_*` leídas desde `shared/config`.                              |
 
 ## Rutas y áreas del sitio
 
 ### Área pública (Visitante)
 
-| Ruta | Pantalla | Descripción |
-| --- | --- | --- |
-| `/` | Inicio | Bienvenida con productos de varias categorías. |
-| `/catalogo` | Catálogo | Todos los productos, con filtro por categoría y buscador. |
-| `/producto/[id]` | Detalle | Imagen, precio, descripción, usos, beneficios y selector de cantidad. |
-| `/quienes-somos` | ¿Quiénes somos? | Historia y datos de contacto. |
-| `/contacto` | Contacto | Formulario de mensajes. |
-| `/preguntas-frecuentes` | Preguntas frecuentes | Dudas comunes del negocio. |
-| `/login` · `/registro` · `/recuperar` | Autenticación | Iniciar sesión, crear cuenta y recuperar contraseña. |
+| Ruta                                  | Pantalla             | Descripción                                                           |
+| ------------------------------------- | -------------------- | --------------------------------------------------------------------- |
+| `/`                                   | Inicio               | Bienvenida con productos de varias categorías.                        |
+| `/catalogo`                           | Catálogo             | Todos los productos, con filtro por categoría y buscador.             |
+| `/producto/[id]`                      | Detalle              | Imagen, precio, descripción, usos, beneficios y selector de cantidad. |
+| `/quienes-somos`                      | ¿Quiénes somos?      | Historia y datos de contacto.                                         |
+| `/contacto`                           | Contacto             | Formulario de mensajes.                                               |
+| `/preguntas-frecuentes`               | Preguntas frecuentes | Dudas comunes del negocio.                                            |
+| `/login` · `/registro` · `/recuperar` | Autenticación        | Iniciar sesión, crear cuenta y recuperar contraseña.                  |
 
 ### Área cliente (sesión iniciada)
 
-| Ruta | Pantalla | Descripción |
-| --- | --- | --- |
-| `/perfil` | Mi perfil | Datos personales y direcciones de envío. |
-| `/carrito` | Carrito | Productos, cantidades y total. |
-| `/checkout` | Finalizar compra | Retiro o envío, costo y confirmación. |
-| `/mis-pedidos` | Historial | Pedidos con su estado y detalle. |
+| Ruta           | Pantalla         | Descripción                              |
+| -------------- | ---------------- | ---------------------------------------- |
+| `/perfil`      | Mi perfil        | Datos personales y direcciones de envío. |
+| `/carrito`     | Carrito          | Productos, cantidades y total.           |
+| `/checkout`    | Finalizar compra | Retiro o envío, costo y confirmación.    |
+| `/mis-pedidos` | Historial        | Pedidos con su estado y detalle.         |
 
 ### Área administrativa (rol Administrador)
 
-| Ruta | Pantalla | Descripción |
-| --- | --- | --- |
-| `/admin` | Inicio | Ventas recientes, pedidos pendientes, stock bajo y avisos. |
-| `/admin/pedidos` | Pedidos | Pestañas por estado y verificación de pago SINPE. |
-| `/admin/productos` | Productos | Crear, editar y deshabilitar productos, incluyendo la subida de imágenes. |
-| `/admin/categorias` | Categorías | Crear y deshabilitar categorías con códigos automáticos. |
-| `/admin/inventario` | Inventario | Stock, alertas e historial de movimientos. |
-| `/admin/usuarios` | Usuarios y roles | Crear colaboradores (correo + rol), roles y permisos. |
-| `/admin/reportes` | Reportes | Ventas, productos destacados y proyecciones. |
-| `/admin/clientes` | Clientes | Listado de clientes e historial de compras. |
-| `/admin/configuracion` | Configuración | Datos del negocio, tarifas y plazos. |
+| Ruta                   | Pantalla         | Descripción                                                               |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------- |
+| `/admin`               | Inicio           | Ventas recientes, pedidos pendientes, stock bajo y avisos.                |
+| `/admin/pedidos`       | Pedidos          | Pestañas por estado y verificación de pago SINPE.                         |
+| `/admin/productos`     | Productos        | Crear, editar y deshabilitar productos, incluyendo la subida de imágenes. |
+| `/admin/categorias`    | Categorías       | Crear y deshabilitar categorías con códigos automáticos.                  |
+| `/admin/inventario`    | Inventario       | Stock, alertas e historial de movimientos.                                |
+| `/admin/usuarios`      | Usuarios y roles | Crear colaboradores (correo + rol), roles y permisos.                     |
+| `/admin/reportes`      | Reportes         | Ventas, productos destacados y proyecciones.                              |
+| `/admin/clientes`      | Clientes         | Listado de clientes e historial de compras.                               |
+| `/admin/configuracion` | Configuración    | Datos del negocio, tarifas y plazos.                                      |
 
 ## Flujo de compra
 
@@ -215,21 +215,21 @@ sequenceDiagram
 
 ## Gestión de datos y formularios
 
-| Necesidad | Solución | Por qué |
-| --- | --- | --- |
-| Pedir datos de la API | **TanStack Query** | Caché, reintentos y estados de carga automáticos. |
-| Formularios | **React Hook Form** | Rápido y con poco re-render. |
-| Validación | **Zod** | Reglas claras y reutilizables (correo, teléfono, contraseña). |
-| Sesión | JWT del backend | Se adjunta en cada petición protegida. |
+| Necesidad             | Solución            | Por qué                                                       |
+| --------------------- | ------------------- | ------------------------------------------------------------- |
+| Pedir datos de la API | **TanStack Query**  | Caché, reintentos y estados de carga automáticos.             |
+| Formularios           | **React Hook Form** | Rápido y con poco re-render.                                  |
+| Validación            | **Zod**             | Reglas claras y reutilizables (correo, teléfono, contraseña). |
+| Sesión                | JWT del backend     | Se adjunta en cada petición protegida.                        |
 
 > **Consejo:** los datos que cambian poco (categorías, configuración) se cachean más tiempo; los que cambian seguido (pedidos, stock) se refrescan con más frecuencia.
 
 ## Roles de usuario
 
-| Rol | Qué puede hacer |
-| --- | --- |
-| **Visitante** | Ver catálogo e información, contactar por WhatsApp. |
-| **Cliente** | Comprar, gestionar su perfil, direcciones y ver sus pedidos. |
+| Rol               | Qué puede hacer                                                     |
+| ----------------- | ------------------------------------------------------------------- |
+| **Visitante**     | Ver catálogo e información, contactar por WhatsApp.                 |
+| **Cliente**       | Comprar, gestionar su perfil, direcciones y ver sus pedidos.        |
 | **Administrador** | Todo el panel: productos, pedidos, inventario, reportes y usuarios. |
 
 El acceso al área `/admin` está restringido: si un usuario sin permisos intenta entrar, se le redirige.
@@ -284,12 +284,12 @@ El sitio queda disponible en `http://localhost:3001`.
 
 ### Scripts disponibles
 
-| Comando | Descripción |
-| --- | --- |
-| `npm run dev` | Inicia en modo desarrollo con recarga automática. |
-| `npm run build` | Compila el sitio para producción. |
-| `npm run start` | Ejecuta la versión compilada. |
-| `npm run lint` | Revisa el estilo del código. |
+| Comando         | Descripción                                       |
+| --------------- | ------------------------------------------------- |
+| `npm run dev`   | Inicia en modo desarrollo con recarga automática. |
+| `npm run build` | Compila el sitio para producción.                 |
+| `npm run start` | Ejecuta la versión compilada.                     |
+| `npm run lint`  | Revisa el estilo del código.                      |
 
 ## Variables de entorno
 
@@ -315,23 +315,23 @@ NEXT_PUBLIC_SENTRY_DSN=https://tu_dsn@sentry.io/proyecto
 
 El público es amplio y de distintas edades, así que la interfaz prioriza claridad.
 
-| Principio | Cómo se aplica |
-| --- | --- |
-| **Accesibilidad** | Contraste adecuado, tipografías legibles y botones grandes (WCAG 2.1 AA). |
-| **Responsive** | Se adapta a computadoras, tabletas y teléfonos. |
-| **Pocos pasos** | El proceso de compra es corto y directo. |
-| **Confirmaciones** | Crear, editar o deshabilitar siempre pide confirmación. |
-| **Idioma y moneda** | Español y colones (₡), con montos enteros. |
-| **Rendimiento** | Imágenes optimizadas y páginas principales en menos de 3 segundos. |
+| Principio           | Cómo se aplica                                                            |
+| ------------------- | ------------------------------------------------------------------------- |
+| **Accesibilidad**   | Contraste adecuado, tipografías legibles y botones grandes (WCAG 2.1 AA). |
+| **Responsive**      | Se adapta a computadoras, tabletas y teléfonos.                           |
+| **Pocos pasos**     | El proceso de compra es corto y directo.                                  |
+| **Confirmaciones**  | Crear, editar o deshabilitar siempre pide confirmación.                   |
+| **Idioma y moneda** | Español y colones (₡), con montos enteros.                                |
+| **Rendimiento**     | Imágenes optimizadas y páginas principales en menos de 3 segundos.        |
 
 ### Estados visuales del producto
 
-| Estado | Cómo se muestra |
-| --- | --- |
-| **Disponible** | Se puede comprar. |
-| **Stock bajo** | Visible, con aviso de pocas unidades. |
-| **Agotado** | Se muestra la etiqueta "Agotado" y no se puede comprar. |
-| **Deshabilitado** | Oculto del catálogo. |
+| Estado            | Cómo se muestra                                         |
+| ----------------- | ------------------------------------------------------- |
+| **Disponible**    | Se puede comprar.                                       |
+| **Stock bajo**    | Visible, con aviso de pocas unidades.                   |
+| **Agotado**       | Se muestra la etiqueta "Agotado" y no se puede comprar. |
+| **Deshabilitado** | Oculto del catálogo.                                    |
 
 ### Imágenes de productos
 
@@ -342,13 +342,13 @@ Las imágenes **no se guardan en la base de datos**: el administrador las sube d
 
 ## Integraciones externas
 
-| Integración | Uso |
-| --- | --- |
-| **WhatsApp** | Botón de chat directo y aviso con mensaje prellenado cuando el pedido está listo. |
-| **Instagram / Facebook** | Enlaces a las redes del negocio. |
-| **Google (OAuth 2.0)** | Registro e inicio de sesión con cuenta de Google. |
-| **Cloudflare R2** | Almacenamiento de las imágenes de productos; el frontend las muestra por su enlace. |
-| **Sentry** | Reporte de errores en el navegador. |
+| Integración              | Uso                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| **WhatsApp**             | Botón de chat directo y aviso con mensaje prellenado cuando el pedido está listo.   |
+| **Instagram / Facebook** | Enlaces a las redes del negocio.                                                    |
+| **Google (OAuth 2.0)**   | Registro e inicio de sesión con cuenta de Google.                                   |
+| **Cloudflare R2**        | Almacenamiento de las imágenes de productos; el frontend las muestra por su enlace. |
+| **Sentry**               | Reporte de errores en el navegador.                                                 |
 
 > Aclaración: el aviso por WhatsApp es un **botón con mensaje prellenado**; no se envía automáticamente por la API de WhatsApp Business.
 

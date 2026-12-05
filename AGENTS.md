@@ -1,0 +1,45 @@
+# AGENTS — Villa Granel Frontend
+
+Guía obligatoria para agentes de IA que trabajen en este repositorio.
+
+## Antes de tocar código
+
+1. Leer `docs/architecture.md` y `docs/rules.md`.
+2. Ubicar el **feature** afectado en `src/features/<feature>/`.
+3. No crear capas técnicas globales; todo vive dentro de un feature o en `shared/`.
+
+## Reglas que no se rompen
+
+- Dependencias hacia adentro: `domain` ← `application` ← `infrastructure` ← `ui`.
+- El dominio no conoce React, Next, TanStack, Sentry ni Testing Library.
+- Un feature no importa `infrastructure`/`ui` de otro feature.
+- Nada de `fetch` en componentes: usá hooks de `application`.
+- Server Components por defecto; `"use client"` solo si es necesario.
+- Validación con Zod en las fronteras; formularios con React Hook Form + Zod.
+
+## Convenciones de nombres
+
+- **`snake_case`** para variables, props, parámetros, funciones, métodos, clases, interfaces, tipos y enums.
+- **Archivos:** `<nombre>.<tipo>.ts(x)` con ambos en `snake_case` (ej. `users.entity.ts`, `product_card.component.tsx`).
+- **`UPPER_SNAKE_CASE`** para constantes, miembros de enum y variables de entorno.
+- **Prisma:** modelos y enums en `PascalCase`; campos y relaciones en `snake_case`; tablas/columnas en `snake_case` vía `@@map`/`@map`.
+- **Tests:** `<nombre>.<tipo>.test.ts(x)` (unitarios/componentes) y `<nombre>.e2e.ts` (Playwright).
+- Identificadores y commits en **inglés**; textos de UI en **español**.
+- Clases condicionales con `cn()`.
+- **Excepciones obligatorias:** componentes React en `PascalCase`; hooks `use` + PascalCase (`useProducts`); archivos/exports fijos de Next (`page.tsx`, `layout.tsx`, `route.ts`, `metadata`, `default`, `GET/POST`); APIs de terceros.
+
+## Antes de terminar
+
+Ejecutar y dejar en verde:
+
+```bash
+npm run build
+npm run typecheck
+npm run lint
+npm run arch:check
+npm test
+```
+
+## Pendiente (no inventar)
+
+Contrato de API, autenticación (OAuth/JWT y cookies), UX/wireframes y CI/CD están en definición. Sentry está instalado pero sin wiring (falta DSN).
