@@ -73,6 +73,7 @@ Regla general: **`snake_case`** en todo el código propio.
 - [ ] `npm run lint` sin errores.
 - [ ] `npm run arch:check` sin violaciones.
 - [ ] `npm test` en verde y cobertura ≥ umbral.
+- [ ] Las pantallas nuevas y modificadas usan glassmorphism (ver §8).
 - [ ] Docs/ADRs actualizados si cambió una decisión.
 
 ## 7. Skills / reglas para agentes de IA
@@ -84,6 +85,17 @@ Antes de proponer o escribir código, todo agente debe:
 3. Respetar la regla de dependencias (verificable con `arch:check`).
 4. No inventar el contrato de API ni decisiones pendientes.
 5. Ejecutar los checks del punto 6 antes de dar una tarea por terminada.
+
+## 8. Diseño visual — glassmorphism (no negociable)
+
+**Toda pantalla y toda superficie del producto usa glassmorphism. No hay excepciones y no se puede saltear en ninguna HU.**
+
+- **Superficies translúcidas con efecto de vidrio:** tarjetas, paneles, barras y contenedores con fondo semi-transparente (`bg-white/40`, `bg-white/60`, o variantes de marca con opacidad) más `backdrop-blur` (mínimo `backdrop-blur-md`).
+- **Bordes luminosos:** `border` claro y translúcido (`border-white/60`, `border-white/80`) o de acento (`#DBCBB1`), opcionalmente con borde en gradiente.
+- **Sombras suaves:** difusas, de baja opacidad y con tinte de marca; nunca sombras duras ni negro puro (`shadow-lg`/`shadow-xl` con color, no `#000`).
+- **Fondos degradados sutiles:** el fondo de pantalla y de cada sección usa gradientes suaves entre los tokens de marca (`#FDF5E6`, `#1B4D3E`, `#DBCBB1`); prohibido dejar fondos planos duros como base.
+- **Accesibilidad manda:** el texto sobre vidrio debe cumplir contraste WCAG AA (ver §2); si no, subir la opacidad de la superficie antes de bajar el contraste del texto.
+- **Tipografías de marca:** Cormorant Garamond (títulos) + DM Sans (texto), según el frame de Figma.
 
 ## Comandos
 

@@ -16,6 +16,7 @@ Guía obligatoria para agentes de IA que trabajen en este repositorio.
 - Nada de `fetch` en componentes: usá hooks de `application`.
 - Server Components por defecto; `"use client"` solo si es necesario.
 - Validación con Zod en las fronteras; formularios con React Hook Form + Zod.
+- **Toda pantalla usa glassmorphism** (superficies translúcidas, bordes luminosos, sombras suaves y fondos degradados sutiles). No se saltea. Detalle en `docs/rules.md` §8.
 
 ## Convenciones de nombres
 
