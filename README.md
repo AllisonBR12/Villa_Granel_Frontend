@@ -291,6 +291,19 @@ El sitio queda disponible en `http://localhost:3001`.
 | `npm run start` | Ejecuta la versión compilada.                     |
 | `npm run lint`  | Revisa el estilo del código.                      |
 
+### Diseño en Figma (opencode)
+
+El archivo `opencode.json` define un servidor MCP de Figma para que los agentes puedan leer los diseños del proyecto.
+
+Cada persona debe crear un archivo `.figma_token` en la raíz con su **Personal Access Token** de Figma (permiso `file_content:read`). El token se lee con `{file:./.figma_token}` y **no se versiona** (está en `.gitignore`).
+
+```text
+# .figma_token  → contenido: solo el token, sin comillas ni "FIGMA_API_KEY="
+figd_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+Reiniciá opencode después de crear el archivo para que el servidor MCP levante con el token.
+
 ## Variables de entorno
 
 Crea un archivo `.env.local` en la raíz:
