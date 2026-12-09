@@ -1,3 +1,5 @@
+import { UIShowcase } from './ui_showcase.component';
+
 const HOME_HIGHLIGHTS = [
   {
     title: 'Productos a granel',
@@ -47,6 +49,7 @@ export default function HomePage() {
           </article>
         ))}
       </section>
+      <UIShowcase />
     </main>
   );
 }
