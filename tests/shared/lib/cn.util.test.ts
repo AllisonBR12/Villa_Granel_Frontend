@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cn } from './cn.util';
+import { cn } from '@/shared/lib/cn.util';
 
 describe('cn', () => {
   it('joins class names', () => {
