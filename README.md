@@ -320,6 +320,9 @@ NEXT_PUBLIC_WHATSAPP_NUMBER=50688888888
 
 # Monitoreo (Sentry)
 NEXT_PUBLIC_SENTRY_DSN=https://tu_dsn@sentry.io/proyecto
+
+# Dominio público de Cloudflare R2 (usado por next/image)
+NEXT_PUBLIC_R2_PUBLIC_URL=https://images.tudominio.com
 ```
 
 > Las variables que empiezan con `NEXT_PUBLIC_` son visibles en el navegador. **Nunca** pongas secretos ahí.
@@ -352,6 +355,7 @@ Las imágenes **no se guardan en la base de datos**: el administrador las sube d
 
 - El formulario permite **subir, reemplazar y ordenar** varias imágenes.
 - El frontend nunca sube archivos directamente a R2: siempre pasa por el backend.
+- El frontend las renderiza con `next/image` (`ResponsiveImage`); el dominio público de R2 se autoriza con `NEXT_PUBLIC_R2_PUBLIC_URL` (ver `images.remotePatterns` en `next.config.ts`). Sin esa variable, las imágenes externas quedan bloqueadas.
 
 ## Integraciones externas
 
