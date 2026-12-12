@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { RegisterForm } from '@/features/auth/ui/register_form.component';
 
 export default function RegisterPage() {
@@ -16,6 +17,12 @@ export default function RegisterPage() {
         <div className="mt-6">
           <RegisterForm />
         </div>
+        <p className="mt-6 font-sans text-sm text-[#1B2B22]/80">
+          ¿Ya tenés cuenta?{' '}
+          <Link href="/login" className="underline hover:text-[#1B4D3E]">
+            Iniciar sesión
+          </Link>
+        </p>
       </div>
     </main>
   );

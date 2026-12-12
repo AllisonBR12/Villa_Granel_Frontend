@@ -310,7 +310,7 @@ export function RegisterForm() {
       ) : null}
 
       <div className="pt-2">
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" full_width disabled={isSubmitting}>
           {isSubmitting ? 'Enviando…' : 'Crear cuenta'}
         </Button>
       </div>
