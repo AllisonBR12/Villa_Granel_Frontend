@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GoogleButton } from '@/features/auth/ui/google_button.component';
 import { LoginForm } from '@/features/auth/ui/login_form.component';
 
 export default function LoginPage() {
@@ -13,6 +14,16 @@ export default function LoginPage() {
         </h1>
         <div className="mt-6">
           <LoginForm />
+        </div>
+        <div className="mt-6 flex items-center gap-3">
+          <span className="h-px flex-1 bg-white/70" />
+          <span className="font-sans text-xs tracking-[0.2em] text-[#1B2B22]/60 uppercase">
+            o
+          </span>
+          <span className="h-px flex-1 bg-white/70" />
+        </div>
+        <div className="mt-4">
+          <GoogleButton />
         </div>
         <p className="mt-6 font-sans text-sm text-[#1B4D3E]/80">
           <Link
