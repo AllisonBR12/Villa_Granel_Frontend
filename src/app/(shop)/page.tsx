@@ -1,21 +1,21 @@
-import { ResponsiveImage } from '@/shared/ui/responsive_image.component';
+﻿import { ResponsiveImage } from '@/shared/ui/responsive_image.component';
 import { UIShowcase } from './ui_showcase.component';
 
 const HOME_HIGHLIGHTS = [
   {
     title: 'Productos a granel',
     description:
-      'Comprá la cantidad que necesitás, con frescura y menos desperdicio.',
+      'ComprÃ¡ la cantidad que necesitÃ¡s, con frescura y menos desperdicio.',
   },
   {
     title: 'Calidad natural',
     description:
-      'Selección cuidada de especias, semillas, granos e infusiones.',
+      'SelecciÃ³n cuidada de especias, semillas, granos e infusiones.',
   },
   {
     title: 'Consumo consciente',
     description:
-      'Una forma más cercana y responsable de elegir lo que llevás a tu mesa.',
+      'Una forma mÃ¡s cercana y responsable de elegir lo que llevÃ¡s a tu mesa.',
   },
 ];
 
@@ -33,7 +33,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 max-w-2xl font-sans text-base text-[#1B2B22]/80 sm:text-lg">
               Condimentos, especias, semillas, frutos secos e infusiones para
-              una vida más consciente y saludable.
+              una vida mÃ¡s consciente y saludable.
             </p>
           </div>
           <ResponsiveImage
