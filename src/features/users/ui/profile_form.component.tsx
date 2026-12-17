@@ -11,26 +11,33 @@ import { Button } from '@/shared/ui/button.component';
 import { ConfirmationModal } from '@/shared/ui/confirmation_modal.component';
 import { TextField } from '@/shared/ui/text_field.component';
 
+// Schema de edición de perfil (HU024): datos personales obligatorios; contraseña opcional si ambos campos van vacíos.
 const profile_schema = z
   .object({
     first_name: z.string().min(1, 'El nombre es obligatorio.'),
     last_name: z.string().min(1, 'Los apellidos son obligatorios.'),
     phone: z.string().min(1, 'El teléfono es obligatorio.'),
     email: z.string().min(1, 'El correo es obligatorio.'),
+    // Contraseña nueva opcional; si se llena, debe cumplir reglas abajo.
     password: z.string(),
+    // Confirmación solo se exige coherencia si hay password.
     password_confirm: z.string(),
   })
+  // Si el usuario escribió password, exige mínimo 8 caracteres.
   .refine((d) => !d.password || d.password.length >= 8, {
     message: 'La contraseña debe tener al menos 8 caracteres.',
     path: ['password'],
   })
+  // Si hay password, confirmación debe coincidir.
   .refine((d) => d.password === d.password_confirm, {
     message: 'Las contraseñas no coinciden.',
     path: ['password_confirm'],
   });
 
+// Valores del formulario alineados al schema.
 type profile_form_values = z.infer<typeof profile_schema>;
 
+// Formulario de Mi Perfil (HU024): carga valores iniciales desde props (inyectadas por página/composición).
 export function ProfileForm({ profile }: { profile: user_profile }) {
   const [is_modal_open, set_is_modal_open] = useState(false);
   const [pending_values, set_pending_values] =

@@ -8,18 +8,25 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/shared/ui/button.component';
 import { TextField } from '@/shared/ui/text_field.component';
 
+// Esquema Zod del login (HU022): valida campos requeridos y formato de correo en el front.
 const login_schema = z.object({
+  // Correo obligatorio con formato válido; mensajes pensados para UI en español.
   email: z
     .string()
     .min(1, 'El correo es obligatorio.')
     .email('Correo inválido.'),
+  // Contraseña obligatoria (la política de fuerza se puede ampliar cuando exista backend).
   password: z.string().min(1, 'La contraseña es obligatoria.'),
 });
 
+// Tipo inferido del formulario para mantener alineado TS con el schema.
 type login_form_values = z.infer<typeof login_schema>;
 
+// Formulario de inicio de sesión (mock). Muestra error genérico para no filtrar si el correo existe.
 export function LoginForm() {
+  // Controla visibilidad de contraseña (toggle ojo) sin guardar el valor en otro estado.
   const [show_password, set_show_password] = useState(false);
+  // Mensaje de error de "servidor" simulado; se limpia en cada intento.
   const [server_error, set_server_error] = useState<string | null>(null);
   const {
     register,
@@ -30,6 +37,7 @@ export function LoginForm() {
     defaultValues: { email: '', password: '' },
   });
 
+  // Envío mock: aquí se conectaría la llamada a infraestructura; hoy solo log y mensaje genérico.
   const on_submit = async (data: login_form_values) => {
     set_server_error(null);
     console.log('HU022 login (mock): ', data);
@@ -44,6 +52,7 @@ export function LoginForm() {
       onSubmit={handleSubmit(on_submit)}
       noValidate
     >
+      {/* Error global (simulado) con rol alert para accesibilidad. */}
       {server_error ? (
         <p
           className="rounded-md border border-red-200 bg-red-50/80 px-3 py-2 font-sans text-sm text-red-800"
@@ -74,6 +83,7 @@ export function LoginForm() {
             className="mt-1 w-full rounded-md border border-white/60 bg-white/60 px-3 py-2 pr-10 font-sans text-sm text-[#1B2B22] shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]/40"
             {...register('password')}
           />
+          {/* Botón de ojo: alterna visibilidad sin enviar el form. */}
           <button
             type="button"
             onClick={() => set_show_password((v) => !v)}

@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { Button } from '@/shared/ui/button.component';
 import { TextField } from '@/shared/ui/text_field.component';
 
+// Schema de recuperación (HU022): solo pide correo; respuesta siempre genérica para no revelar si existe la cuenta.
 const schema = z.object({
   email: z
     .string()
@@ -14,9 +15,12 @@ const schema = z.object({
     .email('Correo inválido.'),
 });
 
+// Tipo del form inferido del schema.
 type values = z.infer<typeof schema>;
 
+// Formulario "olvidé mi contraseña": al enviar muestra mensaje genérico de éxito (mock).
 export function ForgotPasswordForm() {
+  // Estado local: true cuando ya se "envió" la solicitud (mock) para mostrar mensaje genérico.
   const [sent, set_sent] = useState(false);
   const {
     register,
@@ -27,6 +31,7 @@ export function ForgotPasswordForm() {
     defaultValues: { email: '' },
   });
 
+  // Submit mock: registra datos y muestra mensaje neutro (no confirma existencia del correo).
   const on_submit = async (data: values) => {
     console.log('HU022 forgot (mock):', data);
     set_sent(true);

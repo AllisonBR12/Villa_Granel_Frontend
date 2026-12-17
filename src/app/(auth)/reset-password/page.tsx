@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ResetPasswordForm } from '@/features/auth/ui/reset_password.component';
 
+// Página de nueva contraseña (HU022): misma pantalla aplica también para colaborador recién creado según historia.
 export default function ResetPasswordPage() {
   return (
     <main className="flex min-h-dvh flex-1 items-center justify-center p-4">

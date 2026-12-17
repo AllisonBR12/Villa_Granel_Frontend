@@ -17,6 +17,7 @@ Guía obligatoria para agentes de IA que trabajen en este repositorio.
 - Server Components por defecto; `"use client"` solo si es necesario.
 - Validación con Zod en las fronteras; formularios con React Hook Form + Zod.
 - **Toda pantalla usa glassmorphism** (superficies translúcidas, bordes luminosos, sombras suaves y fondos degradados sutiles). No se saltea. Detalle en `docs/rules.md` §8.
+- **Siempre comentar explicando (métrica obligatoria):** comentarios pequeños pero detallados en código del front (tipos, policies, mappers/adapters, flujos clave en UI/hooks/application). Estilo y ejemplos en `docs/rules.md` §9.
 
 ## Convenciones de nombres
 

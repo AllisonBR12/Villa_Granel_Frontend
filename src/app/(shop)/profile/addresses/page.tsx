@@ -1,6 +1,7 @@
 import { mock_shipping_address_repository } from '@/features/addresses/infrastructure/mock_shipping_address.repository';
 import { AddressesManager } from '@/features/addresses/ui/addresses_manager.component';
 
+// Página de direcciones (HU025): crea un repo mock y pasa la lista inicial al gestor (luego el hook maneja estado local).
 export default function AddressesPage() {
   const repository = new mock_shipping_address_repository();
   const initial_addresses = repository.list();

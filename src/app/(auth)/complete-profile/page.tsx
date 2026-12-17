@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CompleteProfileForm } from '@/features/auth/ui/complete_profile_form.component';
 
+// Página de completar perfil (HU023): tras login con Google se pide teléfono + consentimiento antes de usar el checkout.
 export default function CompleteProfilePage() {
   return (
     <main className="flex min-h-dvh flex-1 items-center justify-center p-4">

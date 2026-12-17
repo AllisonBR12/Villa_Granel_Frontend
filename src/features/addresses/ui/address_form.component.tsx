@@ -14,29 +14,42 @@ import type { shipping_address } from '@/features/addresses/domain/shipping_addr
 import { Button } from '@/shared/ui/button.component';
 import { TextField } from '@/shared/ui/text_field.component';
 
+// Clases de selects con estilo glassmorphism del proyecto (coherente con el resto del front).
 const SELECT_CLASS_NAME =
   'mt-1 min-h-11 w-full rounded-2xl border border-white/70 bg-white/60 px-4 py-3 font-sans text-base text-[#1B2B22] shadow-sm shadow-[#1B4D3E]/5 outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-[#1B4D3E]/40';
 
+// Schema de validación del form de dirección (HU025): campos obligatorios + validación mínima de teléfono.
 const address_schema = z.object({
+  // Nombre de quien recibe el pedido.
   recipient_name: z
     .string()
     .min(1, 'El nombre del destinatario es obligatorio.'),
+  // Teléfono mínimo para reducir errores tipográficos en el front (regla final puede ser más estricta).
   phone: z.string().min(8, 'Ingresá un teléfono válido.'),
+  // Dirección principal (calle/señas).
   street: z.string().min(1, 'La dirección es obligatoria.'),
+  // Detalles opcionales (apartamento, referencias).
   additional_details: z.string().optional(),
+  // IDs de ubicación en cascada (provincia/cantón/distrito) desde catálogo mock.
   province_id: z.string().min(1, 'Seleccioná una provincia.'),
   canton_id: z.string().min(1, 'Seleccioná un cantón.'),
   district_id: z.string().min(1, 'Seleccioná un distrito.'),
 });
 
+// Tipo del formulario derivado del schema.
 type address_form_values = z.infer<typeof address_schema>;
 
+// Props: si llega `address` es edición; si no, alta. El submit devuelve datos listos para el hook/application.
 type address_form_props = {
+  // Dirección existente para precargar campos en modo edición.
   address?: shipping_address;
+  // Callback al guardar: el padre aplica hooks/policies y persiste (mock) el cambio.
   on_submit: (values: shipping_address_input) => void;
+  // Callback para cancelar y volver a la lista sin guardar.
   on_cancel: () => void;
 };
 
+// Formulario de dirección (HU025): maneja cascada provincia→cantón→distrito y normaliza detalles vacíos a null.
 export function AddressForm({
   address,
   on_submit,
@@ -61,18 +74,22 @@ export function AddressForm({
     },
   });
 
+  // Observa selección actual para filtrar cantones/distritos y habilitar/deshabilitar selects dependientes.
   const province_id = useWatch({ control, name: 'province_id' });
   const canton_id = useWatch({ control, name: 'canton_id' });
 
+  // Lista filtrada de cantones según provincia elegida.
   const cantons_filtered = useMemo(
     () => CANTONS.filter((canton) => canton.province_id === province_id),
     [province_id],
   );
+  // Lista filtrada de distritos según cantón elegido.
   const districts_filtered = useMemo(
     () => DISTRICTS.filter((district) => district.canton_id === canton_id),
     [canton_id],
   );
 
+  // Envuelve handleSubmit: normaliza `additional_details` vacío a null antes de enviar al padre.
   const submit = handleSubmit((values) => {
     on_submit({
       ...values,

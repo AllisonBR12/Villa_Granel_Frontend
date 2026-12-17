@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ForgotPasswordForm } from '@/features/auth/ui/forgot_password.component';
 
+// Página de solicitud de recuperación (HU022): explica el flujo simulado y enlaza de vuelta al login.
 export default function ForgotPasswordPage() {
   return (
     <main className="flex min-h-dvh flex-1 items-center justify-center p-4">

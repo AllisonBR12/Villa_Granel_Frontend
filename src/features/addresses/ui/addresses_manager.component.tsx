@@ -18,10 +18,12 @@ import {
 import { AddressForm } from './address_form.component';
 import { Button } from '@/shared/ui/button.component';
 
+// Props del gestor: recibe las direcciones iniciales (mock o cargadas) para hidratar el estado del hook.
 type addresses_manager_props = {
   initial_addresses: shipping_address[];
 };
 
+// Construye un texto legible de ubicación a partir de los IDs (busca nombres en mocks de locations).
 function location_label(address: shipping_address): string {
   const province = PROVINCES.find(
     (item) => item.id === address.province_id,
@@ -33,28 +35,36 @@ function location_label(address: shipping_address): string {
   return [district, canton, province].filter(Boolean).join(', ');
 }
 
+// Componente principal de gestión de direcciones (HU025): lista, alta/edición en vista swap y acciones con feedback.
 export function AddressesManager({
   initial_addresses,
 }: addresses_manager_props) {
+  // Hook de aplicación: maneja estado local y aplica policies al guardar/borrar/marcar default.
   const { addresses, save_address, delete_address, select_default } =
     useShippingAddresses(initial_addresses);
+  // Controla si se muestra el form (null = lista, 'new' = alta, objeto = edición).
   const [editing, set_editing] = useState<shipping_address | 'new' | null>(
     null,
   );
+  // Mensaje breve de feedback para acciones exitosas (se limpia al abrir formularios).
   const [feedback, set_feedback] = useState<string | null>(null);
 
+  // Abre el formulario en modo alta y limpia feedback previo.
   const open_new = () => {
     set_feedback(null);
     set_editing('new');
   };
 
+  // Abre el formulario precargando la dirección seleccionada.
   const open_edit = (address: shipping_address) => {
     set_feedback(null);
     set_editing(address);
   };
 
+  // Cierra el formulario sin guardar cambios.
   const close_form = () => set_editing(null);
 
+  // Guarda (alta o edición según editing) y muestra mensaje acorde.
   const handle_submit = (values: shipping_address_input) => {
     const address_id = editing && editing !== 'new' ? editing.id : undefined;
     save_address(values, address_id);
@@ -62,12 +72,14 @@ export function AddressesManager({
     set_editing(null);
   };
 
+  // Elimina solo si la policy lo permite; si no, no hace nada (la UI deshabilita botones según can_delete_address).
   const handle_delete = (address: shipping_address) => {
     if (!can_delete_address(address, addresses)) return;
     delete_address(address.id);
     set_feedback('Dirección eliminada.');
   };
 
+  // Marca como predeterminada y confirma con feedback.
   const handle_default = (address: shipping_address) => {
     select_default(address.id);
     set_feedback('Dirección predeterminada actualizada.');

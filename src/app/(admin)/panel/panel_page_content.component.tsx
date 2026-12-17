@@ -3,6 +3,7 @@
 import { mock_session_repository_instance } from '@/features/auth/infrastructure/mock_session.repository';
 import { LogoutButton } from '@/features/auth/ui/logout_button.component';
 
+// Contenido cliente del panel: muestra estado básico y expone cierre de sesión usando el repo mock compartido.
 export function PanelPageContent() {
   return (
     <main className="flex min-h-dvh flex-1 items-center justify-center p-4">
@@ -16,6 +17,7 @@ export function PanelPageContent() {
         <p className="mt-2 font-sans text-sm text-[#1B2B22]/80">
           Sesión activa.
         </p>
+        {/* Logout usa el mismo repositorio mock que el guard para cerrar sesión de forma consistente. */}
         <div className="mt-6">
           <LogoutButton repository={mock_session_repository_instance} />
         </div>

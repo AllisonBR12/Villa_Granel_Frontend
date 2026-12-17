@@ -1,6 +1,7 @@
 import { MOCK_USER_PROFILE } from '@/features/users/infrastructure/mock_user_profile';
 import { ProfileForm } from '@/features/users/ui/profile_form.component';
 
+// Página de Mi Perfil (HU024): composición raíz inyecta el mock al form (la ui no importa el mock directo).
 export default function ProfilePage() {
   return (
     <main className="flex min-h-dvh flex-1 items-center justify-center p-4">

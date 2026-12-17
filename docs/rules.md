@@ -97,6 +97,36 @@ Antes de proponer o escribir código, todo agente debe:
 - **Accesibilidad manda:** el texto sobre vidrio debe cumplir contraste WCAG AA (ver §2); si no, subir la opacidad de la superficie antes de bajar el contraste del texto.
 - **Tipografías de marca:** Cormorant Garamond (títulos) + DM Sans (texto), según el frame de Figma.
 
+## 9. Comentarios y explicación (métrica obligatoria)
+
+**Siempre comentar explicando.** En todo el front (y en el código que se agregue/modifique) se deben dejar **comentarios pequeños pero detallados** que expliquen el “por qué” y el contexto útil, no solo el “qué” obvio.
+
+- **Objetivo:** que cualquiera (y la IA) entienda intención, decisiones y límites sin tener que reconstruirlo.
+- **Estilo:** comentarios cortos, directos y concretos (una o pocas líneas). Evitar ruido; priorizar claridad.
+- **Dónde aplica (mínimo):**
+  - Tipos/contratos (interfaces, type aliases, DTOs): explicar qué representa y para qué se usa.
+  - Reglas de dominio/policies: explicar la regla de negocio y sus casos límite.
+  - Mappers/adapters: explicar qué transforma y por qué (origen/destino).
+  - Flujos no triviales en UI/hooks/application: explicar el paso clave o la decisión.
+- **No reemplaza documentación grande:** si hace falta más contexto, enlazar a `docs/*` o ADRs; el comentario explica lo inmediato.
+
+**Ejemplo (estilo esperado, inspirado en backend):** comentarios pequeños que aclaran propósito y resultado.
+
+```ts
+// Datos necesarios para iniciar el flujo de sesión con proveedor externo (mock en FE)
+// (se envía al cliente de auth y se usa solo en frontera UI/application).
+export interface oauth_start_request {
+  provider: string;
+}
+
+// Resultado del inicio: URL a la que redirigir al usuario para autenticarse.
+export interface oauth_start_result {
+  redirect_url: string;
+}
+```
+
+En TSX, comentar bloques clave cuando aporte (ej. “por qué este guard bloquea”, “por qué se usa swap de vista en la misma ruta”), con el mismo criterio: breve y detallado.
+
 ## Comandos
 
 | Comando              | Qué hace                               |

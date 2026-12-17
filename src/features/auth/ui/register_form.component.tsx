@@ -15,39 +15,54 @@ import { Button } from '@/shared/ui/button.component';
 import { TextField } from '@/shared/ui/text_field.component';
 import { Eye, EyeOff } from 'lucide-react';
 
+// Esquema de registro (HU021, FE con mocks): datos de cuenta + dirección + consentimiento obligatorio.
+// Los mensajes están en español para mostrarse directo en la UI.
 const register_schema = z
   .object({
+    // Nombre del cliente (mapea a first_name en el modelo de usuario).
     first_name: z.string().min(1, 'El nombre es obligatorio.'),
+    // Apellidos del cliente (mapea a last_name).
     last_name: z.string().min(1, 'Los apellidos son obligatorios.'),
+    // Correo para login/recuperación; se valida formato básico en el front.
     email: z
       .string()
       .min(1, 'El correo es obligatorio.')
       .email('Correo inválido.'),
+    // Teléfono de contacto (validación de formato se puede reforzar con backend).
     phone: z.string().min(1, 'El teléfono es obligatorio.'),
+    // Contraseña mínima por política FE; la regla final puede ser más estricta en backend.
     password: z
       .string()
       .min(8, 'La contraseña debe tener al menos 8 caracteres.'),
+    // Confirmación obligatoria para evitar errores de tipeo.
     password_confirm: z.string().min(1, 'Confirmá la contraseña.'),
+    // Selección en cascada: provincia -> cantón -> distrito (IDs desde mocks de locations).
     province_id: z.string().min(1, 'Seleccioná una provincia.'),
     canton_id: z.string().min(1, 'Seleccioná un cantón.'),
     district_id: z.string().min(1, 'Seleccioná un distrito.'),
+    // Texto libre con señas/detalle de la dirección de envío.
     address_detail: z
       .string()
       .min(1, 'El detalle de dirección es obligatorio.'),
+    // Consentimiento de tratamiento de datos: debe ser true (checkbox obligatorio).
     accepted_data_treatment: z.literal(true, {
       error: 'Debés aceptar el tratamiento de datos.',
     }),
   })
+  // Regla cruzada: la contraseña y su confirmación deben coincidir.
   .refine((data) => data.password === data.password_confirm, {
     message: 'Las contraseñas no coinciden.',
     path: ['password_confirm'],
   });
 
+// Valores tipados del form derivados del schema Zod.
 type register_form_values = z.infer<typeof register_schema>;
 
+// Clases compartidas para selects y campos custom (mantiene glassmorphism/estilo del sistema).
 const SELECT_CLASS_NAME =
   'mt-1 w-full rounded-md border border-white/60 bg-white/60 px-3 py-2 font-sans text-sm text-[#1B2B22] shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]/40';
 
+// Formulario de registro de cliente (HU021): envía datos en mock (console/alert) hasta integrar API.
 export function RegisterForm() {
   const {
     register,
@@ -72,20 +87,25 @@ export function RegisterForm() {
     },
   });
 
+  // Estado local solo para mostrar/ocultar contraseñas (no se persiste ni se envía).
   const [show_password, set_show_password] = useState(false);
   const [show_password_confirm, set_show_password_confirm] = useState(false);
+  // Observa selección actual para habilitar/deshabilitar selects y filtrar listas en cascada.
   const province_id = useWatch({ control, name: 'province_id' });
   const canton_id = useWatch({ control, name: 'canton_id' });
 
+  // Filtra cantones por provincia elegida (datos mock locales).
   const cantons_filtered = useMemo<canton[]>(
     () => CANTONS.filter((c) => c.province_id === province_id),
     [province_id],
   );
+  // Filtra distritos por cantón elegido (datos mock locales).
   const districts_filtered = useMemo<district[]>(
     () => DISTRICTS.filter((d) => d.canton_id === canton_id),
     [canton_id],
   );
 
+  // Submit mock: por ahora solo registra en consola y avisa; cuando exista API se moverá a infrastructure/application.
   const on_submit = async (data: register_form_values) => {
     console.log('HU021 register (mock):', data);
     window.alert('Registro exitoso (mock).');

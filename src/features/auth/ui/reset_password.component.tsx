@@ -7,6 +7,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { z } from 'zod';
 import { Button } from '@/shared/ui/button.component';
 
+// Schema de reseteo (HU022): nueva contraseña con longitud mínima y confirmación igual.
 const schema = z
   .object({
     password: z
@@ -14,17 +15,22 @@ const schema = z
       .min(8, 'La contraseña debe tener al menos 8 caracteres.'),
     password_confirm: z.string().min(1, 'Confirmá la contraseña.'),
   })
+  // Regla cruzada para asegurar que el usuario escribió la misma contraseña dos veces.
   .refine((d) => d.password === d.password_confirm, {
     message: 'Las contraseñas no coinciden.',
     path: ['password_confirm'],
   });
 
+// Tipo inferido del formulario.
 type values = z.infer<typeof schema>;
 
+// Clases del input de contraseña (incluye espacio para el ícono del ojo).
 const INPUT_CLASS =
   'mt-1 w-full rounded-md border border-white/60 bg-white/60 px-3 py-2 pr-10 font-sans text-sm text-[#1B2B22] shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]/40';
 
+// Formulario para definir nueva contraseña tras recuperación (mock); muestra confirmación al terminar.
 export function ResetPasswordForm() {
+  // Estados locales: visibilidad de cada campo y bandera de éxito (mock).
   const [show_password, set_show_password] = useState(false);
   const [show_password_confirm, set_show_password_confirm] = useState(false);
   const [done, set_done] = useState(false);
@@ -37,6 +43,7 @@ export function ResetPasswordForm() {
     defaultValues: { password: '', password_confirm: '' },
   });
 
+  // Submit mock: aquí iría la llamada al backend con token; hoy solo log y mensaje de éxito simulado.
   const on_submit = async (data: values) => {
     console.log('HU022 reset (mock):', data);
     set_done(true);

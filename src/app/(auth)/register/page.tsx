@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { RegisterForm } from '@/features/auth/ui/register_form.component';
 
+// Página de registro (HU021): agrupa formulario de cuenta + dirección en tarjeta glassmorphism.
 export default function RegisterPage() {
   return (
     <main className="flex min-h-dvh flex-1 items-center justify-center p-4">
@@ -14,6 +15,7 @@ export default function RegisterPage() {
         <p className="mt-2 font-sans text-sm text-[#1B2B22]/80">
           Datos de cliente y dirección de envío.
         </p>
+        {/* Form vive en features/auth/ui; aquí solo composición/layout de página. */}
         <div className="mt-6">
           <RegisterForm />
         </div>
