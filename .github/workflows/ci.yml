@@ -2,9 +2,9 @@ name: CI Frontend
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, pre-production]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, pre-production]
 
 permissions:
   contents: read
