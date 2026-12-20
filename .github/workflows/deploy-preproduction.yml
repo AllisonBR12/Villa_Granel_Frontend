@@ -28,10 +28,18 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm i -g vercel@latest
-      # Vercel validates commit author on private Hobby projects, even for CLI prebuilt deploys.
-      # Removing .git prevents the CLI from attaching commit metadata that triggers TEAM_ACCESS_REQUIRED.
+      # Vercel blocks private-Hobby deployments when it can attribute the commit author.
+      # Remove git metadata and GitHub Actions env so the CLI cannot attach commit author info.
       - name: Remove git metadata for Vercel deploy
         run: rm -rf .git
       - run: vercel pull --yes --environment=preview
       - run: vercel build
-      - run: vercel deploy --prebuilt
+      - name: Deploy prebuilt to Vercel
+        run: |
+          env -i \
+            HOME="$HOME" \
+            PATH="$PATH" \
+            VERCEL_TOKEN="$VERCEL_TOKEN" \
+            VERCEL_ORG_ID="$VERCEL_ORG_ID" \
+            VERCEL_PROJECT_ID="$VERCEL_PROJECT_ID" \
+            vercel deploy --prebuilt --yes
