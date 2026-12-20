@@ -1,0 +1,33 @@
+name: Deploy Frontend Pre-production
+
+on:
+  push:
+    branches: [pre-production]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-frontend-pre-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy to Vercel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm i -g vercel@latest
+      - run: vercel pull --yes --environment=preview
+      - run: vercel build
+      - run: vercel deploy --prebuilt
