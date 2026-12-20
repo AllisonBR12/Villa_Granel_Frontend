@@ -5,8 +5,14 @@ import { SiteHeader } from '@/shared/ui/site_header.component';
 import { SiteFooter } from '@/shared/ui/site_footer.component';
 import { WhatsappFab } from '@/shared/ui/whatsapp_fab.component';
 
-export default function ShopLayout({ children }: { children: ReactNode }) {
-  const contact = get_business_contact(
+export const instant = false;
+
+export default async function ShopLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const contact = await get_business_contact(
     new default_business_contact_repository(),
   );
 
