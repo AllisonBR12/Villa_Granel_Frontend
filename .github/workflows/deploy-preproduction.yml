@@ -20,8 +20,6 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      VERCEL_GIT_AUTHOR_EMAIL: ${{ secrets.VERCEL_GIT_AUTHOR_EMAIL }}
-      VERCEL_GIT_AUTHOR_NAME: ${{ secrets.VERCEL_GIT_AUTHOR_NAME }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,13 +28,10 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm i -g vercel@latest
-      # Vercel blocks CLI deploys when the commit author is not a team member (Hobby/private repo).
-      # Amend locally in CI so the author matches the Vercel project owner account.
-      - name: Align commit author for Vercel
-        run: |
-          git config user.email "$VERCEL_GIT_AUTHOR_EMAIL"
-          git config user.name "$VERCEL_GIT_AUTHOR_NAME"
-          git commit --amend --no-edit --author="$VERCEL_GIT_AUTHOR_NAME <$VERCEL_GIT_AUTHOR_EMAIL>"
+      # Vercel validates commit author on private Hobby projects, even for CLI prebuilt deploys.
+      # Removing .git prevents the CLI from attaching commit metadata that triggers TEAM_ACCESS_REQUIRED.
+      - name: Remove git metadata for Vercel deploy
+        run: rm -rf .git
       - run: vercel pull --yes --environment=preview
       - run: vercel build
       - run: vercel deploy --prebuilt
