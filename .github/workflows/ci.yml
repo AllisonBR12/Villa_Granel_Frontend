@@ -31,3 +31,36 @@ jobs:
       - run: npm run arch:check
       - run: npm test
       - run: npm run build
+
+  smoke-playwright:
+    name: Playwright smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Cachear navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: ${{ runner.os }}-playwright-
+      - run: npx playwright install --with-deps chromium
+      - name: Build de producción para smoke
+        run: npm run build
+      # Sin NEXT_PUBLIC_API_URL: los smoke usan el contacto fallback local (determinista, sin pegarle a APIs externas).
+      - name: Ejecutar smoke tests Playwright
+        run: npm run test:e2e
+      - name: Subir reporte de Playwright (HTML, JUnit y traces)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-frontend
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
