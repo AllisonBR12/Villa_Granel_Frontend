@@ -19,13 +19,20 @@ test.describe('Portada y navegación pública (smoke)', () => {
       page.getByRole('img', { name: 'Productos a granel de Villa Granel' }),
     ).toBeVisible();
 
-    // Nav desktop acotada por aria-label para no colisionar con el nav del footer ni el móvil.
+    // Nav desktop (`md:flex` >= 768px) acotada por aria-label; debajo de md rige el botón del menú móvil (`md:hidden`).
     const desktop_nav = page.getByRole('navigation', {
       name: 'Navegación principal',
     });
-    await expect(
-      desktop_nav.getByRole('link', { name: 'Inicio' }),
-    ).toBeVisible();
+    if ((page.viewportSize()?.width ?? 1280) < 768) {
+      await expect(desktop_nav).toBeHidden();
+      await expect(
+        page.getByRole('button', { name: 'Abrir menú' }),
+      ).toBeVisible();
+    } else {
+      await expect(
+        desktop_nav.getByRole('link', { name: 'Inicio' }),
+      ).toBeVisible();
+    }
 
     // Variedad de productos en portada (HU043): usa repositorio mock en memoria; se verifica sección y
     // al menos una tarjeta sin clickearla (el detalle de producto es HU045 y todavía responde 404).
